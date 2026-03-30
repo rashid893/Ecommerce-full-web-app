@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}My Wishlist — LuxeShop{% endblock %}
+{% block content %}
+<section class="section-pad"><div class="container">
+<h2 class="page-title mb-4">My Wishlist</h2>
+{% if products %}
+<div class="row g-3">
+  {% for product in products %}
+  <div class="col-6 col-md-4 col-lg-3">
+    <div class="product-card">
+      <div class="product-card-img-wrap">
+        <a href="{{ product.get_absolute_url }}">
+          {% if product.thumbnail %}<img src="{{ product.thumbnail.image.url }}" alt="{{ product.name }}" class="product-card-img">{% else %}<div class="product-no-image"><i class="fas fa-image"></i></div>{% endif %}
+        </a>
+      </div>
+      <div class="product-card-body">
+        <h3 class="product-card-title"><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+        <div class="product-price-wrap"><span class="product-price">${{ product.price }}</span></div>
+        <div class="d-flex gap-2 mt-2">
+          <form method="post" action="{% url 'wishlist:move_to_cart' product.id %}">{% csrf_token %}<button type="submit" class="btn btn-dark btn-sm">Add to Cart</button></form>
+          <a href="{% url 'wishlist:toggle_wishlist' product.id %}" class="btn btn-outline-danger btn-sm"><i class="fas fa-trash"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state text-center py-5"><i class="far fa-heart fa-4x text-muted mb-3"></i><h4>Your wishlist is empty</h4><p class="text-muted">Save items you love to your wishlist.</p><a href="{% url 'catalog:product_list' %}" class="btn btn-dark">Browse Products</a></div>
+{% endif %}
+</div></section>
+{% endblock %}

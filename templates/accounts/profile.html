@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}My Profile — LuxeShop{% endblock %}
+{% block content %}
+<section class="section-pad">
+  <div class="container">
+    <div class="row g-4">
+      {% include 'partials/dashboard_sidebar.html' %}
+      <div class="col-lg-9">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-4 mb-4">
+              {% if user.avatar %}<img src="{{ user.avatar.url }}" class="rounded-circle" width="80" height="80" style="object-fit:cover">{% else %}<div class="avatar-placeholder rounded-circle d-flex align-items-center justify-content-center" style="width:80px;height:80px;background:#f0f0f0;font-size:2rem"><i class="far fa-user text-muted"></i></div>{% endif %}
+              <div><h4 class="mb-1">{{ user.get_full_name|default:user.email }}</h4><p class="text-muted mb-0">{{ user.email }}</p></div>
+              <a href="{% url 'accounts:profile_edit' %}" class="btn btn-outline-dark btn-sm ms-auto">Edit Profile</a>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6"><div class="info-item"><span class="info-label">First Name</span><span class="info-value">{{ user.first_name|default:'—' }}</span></div></div>
+              <div class="col-md-6"><div class="info-item"><span class="info-label">Last Name</span><span class="info-value">{{ user.last_name|default:'—' }}</span></div></div>
+              <div class="col-md-6"><div class="info-item"><span class="info-label">Email</span><span class="info-value">{{ user.email }}</span></div></div>
+              <div class="col-md-6"><div class="info-item"><span class="info-label">Phone</span><span class="info-value">{{ user.phone|default:'—' }}</span></div></div>
+              <div class="col-md-6"><div class="info-item"><span class="info-label">Date of Birth</span><span class="info-value">{{ user.date_of_birth|date:"M d, Y"|default:'—' }}</span></div></div>
+              <div class="col-md-6"><div class="info-item"><span class="info-label">Member Since</span><span class="info-value">{{ user.date_joined|date:"M d, Y" }}</span></div></div>
+            </div>
+            <div class="mt-4">
+              <a href="{% url 'accounts:change_password' %}" class="btn btn-outline-secondary btn-sm"><i class="fas fa-lock me-2"></i>Change Password</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

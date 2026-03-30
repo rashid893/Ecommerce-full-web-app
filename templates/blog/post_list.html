@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Blog — LuxeShop{% endblock %}
+{% block content %}
+<section class="page-hero-sm"><div class="container"><h1>Blog</h1><p class="text-muted">Tips, trends, and insights from LuxeShop.</p></div></section>
+<section class="section-pad"><div class="container"><div class="row g-4">
+  <div class="col-lg-8">
+    {% for post in posts %}
+    <article class="blog-card mb-4">
+      {% if post.featured_image %}<img src="{{ post.featured_image.url }}" class="blog-card-img" alt="{{ post.title }}">{% endif %}
+      <div class="blog-card-body">
+        {% if post.category %}<span class="blog-category">{{ post.category.name }}</span>{% endif %}
+        <h2 class="blog-card-title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+        <p class="text-muted small">{{ post.created_at|date:"M d, Y" }} &bull; {{ post.author.get_full_name|default:post.author.email }}</p>
+        <p class="text-muted">{{ post.excerpt }}</p>
+        <a href="{{ post.get_absolute_url }}" class="btn btn-outline-dark btn-sm">Read More</a>
+      </div>
+    </article>
+    {% empty %}<p class="text-muted">No posts yet.</p>{% endfor %}
+    {% if posts.has_other_pages %}<nav><ul class="pagination">{% if posts.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ posts.previous_page_number }}">&laquo;</a></li>{% endif %}{% if posts.has_next %}<li class="page-item"><a class="page-link" href="?page={{ posts.next_page_number }}">&raquo;</a></li>{% endif %}</ul></nav>{% endif %}
+  </div>
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm mb-4"><div class="card-body"><h5>Categories</h5>{% for cat in categories %}<a href="?category={{ cat.slug }}" class="d-block text-muted py-1 border-bottom">{{ cat.name }}</a>{% endfor %}</div></div>
+    <div class="card border-0 shadow-sm"><div class="card-body"><h5>Recent Posts</h5>{% for p in recent_posts %}<a href="{{ p.get_absolute_url }}" class="d-block text-muted py-1 border-bottom small">{{ p.title|truncatechars:50 }}</a>{% endfor %}</div></div>
+  </div>
+</div></div></section>
+{% endblock %}

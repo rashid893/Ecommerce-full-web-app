@@ -1,0 +1,8 @@
+ERROR 2026-03-29 10:59:01,721 basehttp You're accessing the development server over HTTPS, but it only supports HTTP.
+ERROR 2026-03-29 10:59:01,725 basehttp You're accessing the development server over HTTPS, but it only supports HTTP.
+ERROR 2026-03-29 10:59:01,734 basehttp You're accessing the development server over HTTPS, but it only supports HTTP.
+ERROR 2026-03-29 10:59:01,741 basehttp You're accessing the development server over HTTPS, but it only supports HTTP.
+ERROR 2026-03-29 10:59:03,502 basehttp You're accessing the development server over HTTPS, but it only supports HTTP.
+ERROR 2026-03-29 10:59:03,506 basehttp You're accessing the development server over HTTPS, but it only supports HTTP.
+ERROR 2026-03-29 10:59:03,514 basehttp You're accessing the development server over HTTPS, but it only supports HTTP.
+ERROR 2026-03-29 10:59:03,517 basehttp You're accessing the development server over HTTPS, but it only supports HTTP.

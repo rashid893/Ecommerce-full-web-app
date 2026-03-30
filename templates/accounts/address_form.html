@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} — LuxeShop{% endblock %}
+{% block content %}
+<section class="section-pad"><div class="container"><div class="row g-4">
+{% include 'partials/dashboard_sidebar.html' %}
+<div class="col-lg-9"><div class="card border-0 shadow-sm"><div class="card-body p-4">
+<h4 class="mb-4">{{ title }}</h4>
+<form method="post">{% csrf_token %}
+<div class="row g-3">
+  <div class="col-md-6"><label class="form-label">Type</label>{{ form.address_type }}</div>
+  <div class="col-md-6"><label class="form-label">Full Name</label>{{ form.full_name }}</div>
+  <div class="col-md-6"><label class="form-label">Phone</label>{{ form.phone }}</div>
+  <div class="col-12"><label class="form-label">Address Line 1</label>{{ form.address_line1 }}</div>
+  <div class="col-12"><label class="form-label">Address Line 2</label>{{ form.address_line2 }}</div>
+  <div class="col-md-4"><label class="form-label">City</label>{{ form.city }}</div>
+  <div class="col-md-4"><label class="form-label">State</label>{{ form.state }}</div>
+  <div class="col-md-4"><label class="form-label">Postal Code</label>{{ form.postal_code }}</div>
+  <div class="col-12"><label class="form-label">Country</label>{{ form.country }}</div>
+  <div class="col-12"><div class="form-check">{{ form.is_default }}<label class="form-check-label ms-2">Set as default address</label></div></div>
+  <div class="col-12"><button type="submit" class="btn btn-dark">Save Address</button><a href="{% url 'accounts:address_list' %}" class="btn btn-outline-secondary ms-2">Cancel</a></div>
+</div>
+</form>
+</div></div></div></div></div></section>
+{% endblock %}

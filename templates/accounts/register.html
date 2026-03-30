@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Create Account — LuxeShop{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="auth-card">
+          <div class="auth-header text-center"><h2>Create Account</h2><p class="text-muted">Join LuxeShop today</p></div>
+          <form method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label">First Name</label>{{ form.first_name }}{% if form.first_name.errors %}<div class="text-danger small">{{ form.first_name.errors }}</div>{% endif %}</div>
+              <div class="col-md-6"><label class="form-label">Last Name</label>{{ form.last_name }}</div>
+              <div class="col-12"><label class="form-label">Email</label>{{ form.email }}{% if form.email.errors %}<div class="text-danger small">{{ form.email.errors }}</div>{% endif %}</div>
+              <div class="col-12"><label class="form-label">Password</label>{{ form.password1 }}{% if form.password1.errors %}<div class="text-danger small">{{ form.password1.errors }}</div>{% endif %}</div>
+              <div class="col-12"><label class="form-label">Confirm Password</label>{{ form.password2 }}{% if form.password2.errors %}<div class="text-danger small">{{ form.password2.errors }}</div>{% endif %}</div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="agree" required>
+                  <label class="form-check-label small" for="agree">I agree to the <a href="{% url 'core:terms' %}">Terms</a> &amp; <a href="{% url 'core:privacy_policy' %}">Privacy Policy</a></label>
+                </div>
+              </div>
+              <div class="col-12"><button type="submit" class="btn btn-dark w-100 btn-lg">Create Account</button></div>
+            </div>
+          </form>
+          <p class="text-center mt-4 text-muted small">Already have an account? <a href="{% url 'accounts:login' %}" class="text-dark fw-semibold">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} — LuxeShop{% endblock %}
+{% block content %}
+<section class="section-pad"><div class="container"><div class="row justify-content-center"><div class="col-lg-8">
+  <article>
+    {% if post.featured_image %}<img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="img-fluid rounded mb-4">{% endif %}
+    {% if post.category %}<span class="blog-category mb-2">{{ post.category.name }}</span>{% endif %}
+    <h1 class="mb-3">{{ post.title }}</h1>
+    <p class="text-muted mb-4">{{ post.created_at|date:"M d, Y" }} &bull; {{ post.author.get_full_name|default:post.author.email }}</p>
+    <div class="blog-body">{{ post.body|linebreaks }}</div>
+  </article>
+  {% if related_posts %}
+  <hr class="my-5">
+  <h4>Related Posts</h4>
+  <div class="row g-3">
+    {% for p in related_posts %}<div class="col-md-4"><a href="{{ p.get_absolute_url }}" class="card border-0 shadow-sm text-decoration-none">{% if p.featured_image %}<img src="{{ p.featured_image.url }}" class="card-img-top" style="height:140px;object-fit:cover">{% endif %}<div class="card-body"><small class="fw-semibold text-dark">{{ p.title|truncatechars:50 }}</small></div></a></div>{% endfor %}
+  </div>
+  {% endif %}
+</div></div></div></section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% load static %}
+<div class="product-card">
+  <div class="product-card-img-wrap">
+    <a href="{{ product.get_absolute_url }}">
+      {% if product.thumbnail %}
+        <img src="{{ product.thumbnail.image.url }}" alt="{{ product.name }}" class="product-card-img" loading="lazy">
+      {% else %}
+        <div class="product-no-image"><i class="fas fa-image"></i></div>
+      {% endif %}
+    </a>
+    <div class="product-card-badges">
+      {% if product.is_new_arrival %}<span class="badge-new">New</span>{% endif %}
+      {% if product.is_on_sale %}<span class="badge-sale">-{{ product.discount_percentage }}%</span>{% endif %}
+      {% if not product.is_in_stock %}<span class="badge-oos">Sold Out</span>{% endif %}
+    </div>
+    <div class="product-card-actions">
+      {% if user.is_authenticated %}
+      <a href="{% url 'wishlist:toggle_wishlist' product.id %}" class="action-btn" title="Wishlist">
+        <i class="far fa-heart"></i>
+      </a>
+      {% endif %}
+      <a href="{{ product.get_absolute_url }}" class="action-btn" title="View Product">
+        <i class="far fa-eye"></i>
+      </a>
+      {% if product.is_in_stock %}
+      <form method="post" action="{% url 'cart:add_to_cart' product.id %}" style="display:inline">
+        {% csrf_token %}
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="action-btn" title="Add to Cart"><i class="fas fa-shopping-bag"></i></button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+  <div class="product-card-body">
+    {% if product.brand %}<p class="product-brand">{{ product.brand.name }}</p>{% endif %}
+    <h3 class="product-card-title"><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+    <div class="product-rating">
+      {% for i in "12345" %}
+        <i class="{% if forloop.counter <= product.average_rating %}fas{% else %}far{% endif %} fa-star"></i>
+      {% endfor %}
+      <span class="rating-count">({{ product.review_count }})</span>
+    </div>
+    <div class="product-price-wrap">
+      <span class="product-price">${{ product.price }}</span>
+      {% if product.compare_price %}<span class="product-compare-price">${{ product.compare_price }}</span>{% endif %}
+    </div>
+  </div>
+</div>
